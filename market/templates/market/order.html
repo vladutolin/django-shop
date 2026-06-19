@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="order-page">
+
+    <!-- HEADER -->
+    <div class="order-header">
+
+        <h1>Заказ #{{ order.id }}</h1>
+
+        <span class="order-status status-{{ order.status }}">
+            {{ order.get_status_display }}
+        </span>
+
+    </div>
+
+    <!-- INFO -->
+    <div class="order-info">
+
+        <p>
+            Дата:
+            <strong>{{ order.created_at|date:"d.m.Y H:i" }}</strong>
+        </p>
+
+        <p>
+            Получатель:
+            <strong>{{ order.first_name }} {{ order.last_name }}</strong>
+        </p>
+
+        <p>
+            Адрес:
+            <strong>{{ order.address }}</strong>
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- ITEMS -->
+    <h2>Товары</h2>
+
+    <div class="order-items">
+
+        {% for item in items %}
+
+            <div class="order-item">
+
+                <!-- IMAGE -->
+                {% with img=item.variant.images.all.0 %}
+                    {% if img %}
+                        <img class="order-item-img"
+                             src="{{ img.image.url }}"
+                             alt="">
+                    {% else %}
+                        <div class="no-image small">Нет фото</div>
+                    {% endif %}
+                {% endwith %}
+
+                <!-- INFO -->
+                <div class="order-item-info">
+
+                    <h3>
+                        {{ item.variant.product.name }}
+                    </h3>
+
+                    <p>
+                        {{ item.variant.color }} /
+                        {{ item.variant.size }}
+                    </p>
+
+                    <p>
+                        {{ item.quantity }} × {{ item.price }} ₽
+                    </p>
+
+                </div>
+
+                <!-- TOTAL -->
+                <div class="order-item-total">
+                    {{ item.quantity|floatformat:0 }} × {{ item.price }} ₽
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <hr>
+
+    <!-- TOTAL -->
+    <div class="order-total">
+
+        <h2>
+            Итого: {{ order.total_price }} ₽
+        </h2>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="cart-container">
+
+    <h1>Корзина</h1>
+
+    {% if items %}
+
+        <div class="cart-items">
+
+            {% for item in items %}
+
+                <div class="cart-item">
+
+                    <!-- IMAGE -->
+                    <div class="cart-item-image">
+
+                        {% with img=item.variant.images.all.0 %}
+
+                            {% if img %}
+                                <img src="{{ img.image.url }}" alt="{{ item.variant.product.name }}">
+                            {% else %}
+                                <div class="no-image">Нет фото</div>
+                            {% endif %}
+
+                        {% endwith %}
+
+                    </div>
+
+                    <!-- INFO -->
+                    <div class="cart-item-info">
+
+                        <h3>
+                            {{ item.variant.product.name }}
+                        </h3>
+
+                        <p>
+                            Цвет: <strong>{{ item.variant.color }}</strong>
+                        </p>
+
+                        <p>
+                            Размер: <strong>{{ item.variant.size }}</strong>
+                        </p>
+
+                        <p class="price">
+                            {{ item.variant.price }} ₽
+                        </p>
+
+                    </div>
+
+                    <!-- QUANTITY -->
+                    <div class="cart-item-qty">
+
+                        <p>Кол-во: {{ item.quantity }}</p>
+
+                    </div>
+
+                    <!-- TOTAL PER ITEM -->
+                    <div class="cart-item-total">
+
+                        <p>
+                            {{ item.variant.price|floatformat:2 }} × {{ item.quantity }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="cart-summary">
+
+            <h2>Итого: {{ total_price }} ₽</h2>
+
+             <a href="{% url 'create_order' %}"
+                class="checkout-btn">
+                Оформить заказ
+            </a>
+
+        </div>
+
+    {% else %}
+
+        <p>Корзина пуста</p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

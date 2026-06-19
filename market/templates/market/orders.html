@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="orders-container">
+
+    <h1 class="orders-title">Ваши заказы</h1>
+
+    {% if orders %}
+
+        <div class="orders-grid">
+
+            {% for order in orders %}
+
+                <a href="{% url 'order' order.id %}" class="order-card">
+
+                    <div class="order-header">
+                        <span class="order-id">Заказ #{{ order.id }}</span>
+
+                        <span class="order-status status-{{ order.status }}">
+                            {{ order.get_status_display }}
+                        </span>
+                    </div>
+
+                    <div class="order-body">
+
+                        <p class="order-date">
+                            Дата заказа: {{ order.created_at|date:"d.m.Y H:i" }}
+                        </p>
+
+                        <p class="order-price">
+                            Сумма: {{ order.total_price }} ₽
+                        </p>
+
+                    </div>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p class="empty-orders">
+            У вас пока нет заказов
+        </p>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

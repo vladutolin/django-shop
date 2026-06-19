@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="product-detail">
+
+    <h1>{{ product.name }}</h1>
+
+    <div class="product-main">
+
+        <!-- GALLERY -->
+        <div class="product-gallery">
+
+            {% if active_variant and active_images %}
+
+                <div class="main-image">
+                    <img id="mainProductImage"
+                         src="{{ active_images.0.image.url }}"
+                         alt="{{ product.name }}">
+                </div>
+
+                <div class="thumbnails">
+                    {% for img in active_images %}
+                        <img class="thumb"
+                             src="{{ img.image.url }}"
+                             onclick="changeImage(this)"
+                             alt="">
+                    {% endfor %}
+                </div>
+
+            {% else %}
+                <div class="no-image">Нет фото</div>
+            {% endif %}
+
+        </div>
+
+        <!-- INFO -->
+        <div class="product-info">
+
+            {% if active_variant %}
+
+                <p>
+                    Размер:
+                    <strong>{{ active_variant.size }}</strong>
+                </p>
+
+                <p>
+                    Цвет:
+                    <strong>{{ active_variant.color }}</strong>
+                </p>
+
+                <p class="product-price">
+                    {{ active_variant.price }} ₽
+                </p>
+
+                <div class="product-actions">
+
+                    <form method="post"
+                          action="{% url 'cart_add' active_variant.id %}">
+
+                        {% csrf_token %}
+
+                        <button type="submit" class="btn-cart">
+                            В корзину
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3>Другие варианты</h3>
+
+    <div class="variants">
+
+        {% for varik in variants %}
+
+            <a href="?variant={{ varik.id }}"
+               class="variant-card {% if active_variant and varik.id == active_variant.id %}active{% endif %}">
+
+                {{ varik.color }} / {{ varik.size }}
+
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

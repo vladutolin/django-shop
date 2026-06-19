@@ -1,0 +1,441 @@
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #111;
+    color: white;
+}
+
+
+.navbar-left .logo {
+    color: white;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+
+.navbar-center input {
+    padding: 7px 12px;
+    width: 300px;
+    border-radius: 6px;
+    border: none;
+}
+
+
+.navbar-right a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+.navbar-right a:hover {
+    text-decoration: underline;
+}
+
+
+.container {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+
+.sidebar {
+    width: 220px;
+    background: #f7f7f7;
+    padding: 15px;
+    border-radius: 10px;
+    height: fit-content;
+}
+
+.category-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-item {
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.category-item:hover {
+    background: #e6e6e6;
+}
+.category-item a.active {
+    font-weight: bold;
+    color: red;
+}
+.products {
+    flex: 1;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+
+.product-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+    border-color: #ccc;
+}
+
+.product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.product-title {
+    font-size: 16px;
+    margin: 10px 0 5px;
+}
+
+.product-price {
+    font-weight: bold;
+    color: #2c2c2c;
+}
+
+
+.pagination {
+    margin-top: 20px;
+}
+
+.pagination a {
+    margin-right: 10px;
+}
+
+/* PRODUCT DETAIL */
+
+.product-detail {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.product-detail h1 {
+    margin-bottom: 20px;
+}
+
+/* Верхняя часть карточки */
+
+.product-main {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+/* Фото */
+
+.product-detail-image {
+    width: 450px;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+/* Информация */
+
+.product-info {
+    flex: 1;
+}
+
+.product-price {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* Варианты */
+
+.variants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.variant-card {
+    display: inline-block;
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: black;
+    transition: 0.2s;
+}
+
+.variant-card:hover {
+    border-color: #333;
+}
+
+.variant-card.active {
+    background: #111;
+    color: white;
+}
+
+/* Заглушка */
+
+.no-image {
+    width: 450px;
+    height: 550px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #eee;
+    border-radius: 12px;
+}
+
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* большое фото */
+.main-image img {
+    width: 450px;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+}
+
+/* миниатюры */
+.thumbnails {
+    display: flex;
+    gap: 10px;
+}
+
+.thumb {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.thumb:hover {
+    border-color: #333;
+    transform: scale(1.05);
+}
+
+.cart-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.cart-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.cart-item {
+    display: flex;
+    gap: 20px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.cart-item-image img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.price {
+    font-weight: bold;
+}
+
+.cart-summary {
+    margin-top: 30px;
+    text-align: right;
+}
+
+.checkout-btn {
+    padding: 10px 20px;
+    background: black;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.orders-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.orders-title {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+.orders-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.order-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    padding: 15px;
+    background: #fff;
+    transition: 0.2s;
+    outline: none;        /* убирает обводку при фокусе */
+    text-decoration: none; /* убирает подчёркивание */
+    color: inherit;        /* убирает синий цвет */
+}
+
+.order-card:hover {
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.order-id {
+    font-weight: bold;
+}
+
+.order-status {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    color: white;
+}
+
+/* статусы */
+.status-new {
+    background: #3498db;
+}
+
+.status-paid {
+    background: #2ecc71;
+}
+
+.status-shipped {
+    background: #f39c12;
+}
+
+.status-done {
+    background: #9b59b6;
+}
+
+.order-date,
+.order-price {
+    margin: 5px 0;
+}
+
+.empty-orders {
+    text-align: center;
+    color: #777;
+    margin-top: 50px;
+}
+.order-page {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-status {
+    padding: 5px 12px;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 12px;
+}
+
+.status-new { background: #3498db; }
+.status-paid { background: #2ecc71; }
+.status-shipped { background: #f39c12; }
+.status-done { background: #9b59b6; }
+
+.order-info p {
+    margin: 6px 0;
+}
+
+.order-items {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-item {
+    display: flex;
+    gap: 15px;
+    border: 1px solid #eee;
+    padding: 10px;
+    border-radius: 10px;
+    align-items: center;
+}
+
+.order-item-img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.order-item-info {
+    flex: 1;
+}
+
+.order-item-total {
+    font-weight: bold;
+}
+
+.order-total {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.no-image.small {
+    width: 80px;
+    height: 80px;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}

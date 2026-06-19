@@ -1,0 +1,1 @@
+Ограниченная версия интернет магазина. Написано с использованием Django+DRF+PostgreSQL+CELERY+REDIS+DOCKER+NGINX

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <aside class="sidebar">
+        <h3>Категории</h3>
+
+        <ul class="category-list">
+            {% for category in categories %}
+                <li class="category-item">
+                    <a href="{% url 'category' category.slug %}"
+                       class="{% if active_category == category.slug %}active{% endif %}">
+                        {{ category.name }}
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    </aside>
+
+    <main class="products">
+
+        <div class="products-grid">
+
+            {% for product in products %}
+
+                <a href="{% url 'product_card' product.id %}"
+                   class="product-card">
+
+                    {% with product.main_variants.0 as variant %}
+
+                        {% if variant %}
+
+                            {% with variant.images.all.0 as image %}
+
+                                {% if image %}
+                                    <img class="product-image"
+                                         src="{{ image.image.url }}"
+                                         alt="{{ product.name }}">
+                                {% else %}
+                                    <div class="no-image">Нет фото</div>
+                                {% endif %}
+
+                            {% endwith %}
+
+                            <h3 class="product-title">{{ product.name }}</h3>
+
+                            <p class="product-price">
+                                {{ variant.price }} ₽
+                            </p>
+
+                        {% endif %}
+
+                    {% endwith %}
+
+                </a>
+
+            {% empty %}
+                <p>Товаров нет</p>
+            {% endfor %}
+
+        </div>
+
+        <div class="pagination">
+
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+            {% endif %}
+
+            <span>
+                Страница {{ page_obj.number }}
+                из {{ page_obj.paginator.num_pages }}
+            </span>
+
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}">Вперёд</a>
+            {% endif %}
+
+        </div>
+
+    </main>
+
+</div>
+
+{% endblock %}
